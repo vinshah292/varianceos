@@ -1,0 +1,10 @@
+Category,Line Item,Budget,Actual
+Revenue,Subscription Revenue,2400000,2520000
+Revenue,Services Revenue,300000,255000
+COGS,Hosting & Infrastructure,210000,248000
+COGS,Customer Support,150000,142000
+Operating Expense,Sales,520000,595000
+Operating Expense,Marketing,380000,455000
+Operating Expense,R&D / Engineering,610000,588000
+Operating Expense,General & Administrative,290000,312000
+Operating Expense,Customer Success,180000,176000

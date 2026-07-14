@@ -1,0 +1,19 @@
+# Secrets -- NEVER commit these
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Generated output packs
+out/
+*.pptx
+*.pdf
+!docs/**/*.pdf

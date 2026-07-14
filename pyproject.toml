@@ -1,0 +1,17 @@
+[project]
+name = "varianceos"
+version = "0.1.0"
+description = "Deterministic FP&A variance engine with AI-written commentary and a numeric-consistency eval gate."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+# Added as we reach each step. Step 1 (calc engine) is pure standard library.
+dev = ["pytest"]
+# narrate = ["instructor", "google-generativeai"]   # Step 4
+# charts  = ["matplotlib", "python-pptx", "openpyxl"] # Step 5
+# api     = ["fastapi", "uvicorn", "python-multipart"] # Step 6
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
