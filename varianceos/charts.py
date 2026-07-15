@@ -20,7 +20,8 @@ from scipy.ndimage import gaussian_filter  # noqa: E402
 
 from .calc_engine import VarianceReport  # noqa: E402
 
-NAVY = "#004878"; GREEN = "#3E8E5C"; RED = "#A6403A"; INK = "#22333B"; GREY = "#8A97A0"
+# Commonwealth Advisory palette
+NAVY = "#1B4F72"; GREEN = "#1E7A4E"; RED = "#9E2B25"; INK = "#1C2833"; GREY = "#8A97A0"; GOLD = "#C5960C"
 rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "text.color": INK,
                  "axes.edgecolor": "#C9D2D8", "axes.labelcolor": INK,
                  "xtick.color": INK, "ytick.color": INK})
@@ -77,7 +78,8 @@ def _k(v: float) -> str:      # dollars -> "$1,234" in thousands
     return f"${v / 1000:,.0f}"
 
 
-def variance_waterfall(rep: VarianceReport, out: str, top_n: int = 6) -> str:
+def variance_waterfall(rep: VarianceReport, out: str, top_n: int = 6,
+                       figsize=(10.5, 5.0)) -> str:
     start, end = rep.operating_income_budget, rep.operating_income_actual
     drivers = sorted(((l.line_item, l.oi_contribution) for l in rep.lines),
                      key=lambda t: abs(t[1]), reverse=True)
@@ -96,7 +98,7 @@ def variance_waterfall(rep: VarianceReport, out: str, top_n: int = 6) -> str:
     bottoms += [0]; heights += [end]; colors += [NAVY]; texts += [end]
     x = list(range(len(cats)))
 
-    fig, ax = plt.subplots(figsize=(10.5, 5.0), dpi=220)
+    fig, ax = plt.subplots(figsize=figsize, dpi=220)
     # shadow layer: same geometry as the bars, blurred + shifted right
     for b in ax.bar(x, heights, bottom=bottoms, color="black", width=0.6, zorder=2):
         b.set_agg_filter(DropShadow())
@@ -121,6 +123,6 @@ def variance_waterfall(rep: VarianceReport, out: str, top_n: int = 6) -> str:
     _clean(ax)
     # small units label on the LEFT side of the y-axis (vertical)
     ax.set_ylabel("$ in thousands", fontsize=8, color=GREY, labelpad=6)
-    fig.savefig(out, bbox_inches="tight", facecolor="white", pad_inches=0.3)
+    fig.savefig(out, bbox_inches="tight", transparent=True, pad_inches=0.3)
     plt.close(fig)
     return out

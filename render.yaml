@@ -1,0 +1,11 @@
+# Free-tier deploy on Render. Connect the GitHub repo, then set GEMINI_API_KEY
+# as a secret in the Render dashboard (it's marked sync:false below, so it is
+# never committed). Render builds the Dockerfile and serves the app.
+services:
+  - type: web
+    name: varianceos
+    runtime: docker
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false

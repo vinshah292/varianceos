@@ -1,17 +1,26 @@
 [project]
 name = "varianceos"
 version = "0.1.0"
-description = "Deterministic FP&A variance engine with AI-written commentary and a numeric-consistency eval gate."
+description = "Deterministic FP&A variance engine with AI-written commentary and a numeric-consistency eval gate. The LLM never produces a number."
 requires-python = ">=3.10"
-dependencies = []
+dependencies = []          # the calc engine + eval gate are pure standard library
 
 [project.optional-dependencies]
-# Added as we reach each step. Step 1 (calc engine) is pure standard library.
 dev = ["pytest"]
-# narrate = ["instructor", "google-generativeai"]   # Step 4
-# charts  = ["matplotlib", "python-pptx", "openpyxl"] # Step 5
-# api     = ["fastapi", "uvicorn", "python-multipart"] # Step 6
+charts = ["matplotlib", "scipy", "numpy"]       # the waterfall
+pack = ["jinja2", "playwright"]                 # the HTML/PDF board deck
+web = ["fastapi", "uvicorn[standard]", "python-multipart", "jinja2", "matplotlib", "scipy", "numpy"]
+# narration (Gemini) uses only the standard library (urllib) — no SDK, no cost
+all = ["pytest", "matplotlib", "scipy", "numpy", "jinja2", "playwright",
+       "fastapi", "uvicorn[standard]", "python-multipart"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["varianceos"]

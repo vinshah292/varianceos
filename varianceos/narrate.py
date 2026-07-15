@@ -28,7 +28,7 @@ _SYSTEM = (
     "magnitudes with direction words (e.g. '$167k under plan', 'overran by $122k') -- "
     "never print a negative-signed dollar figure like $-167k. Explain WHY operating "
     "income missed or beat plan, name the biggest account drivers and what they imply, "
-    "and keep it to roughly 120-160 words, professional, no filler."
+    "and keep it TIGHT — roughly 90-110 words, professional, no filler."
 )
 
 
