@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>VarianceOS — AI-written variance decks, verified</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--navy:#1B4F72;--gold:#C5960C;--green:#1E7A4E;--ink:#1C2833;--paper:#F4F6F0;--muted:#5A6B72;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,Segoe UI,Verdana,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;}
+.wrap{max-width:1000px;margin:0 auto;padding:48px 24px 60px;}
+.rule{width:56px;height:3px;background:var(--gold);margin-bottom:16px;}
+h1{font-family:Georgia,serif;font-size:40px;color:var(--navy);}
+.tag{color:var(--muted);font-size:17px;margin:10px 0 2px;}
+.thesis{font-size:15px;background:#FBFCFA;border-left:3px solid var(--navy);padding:14px 18px;margin:22px 0;}
+.thesis b{color:var(--navy);}
+.links{margin:22px 0;display:flex;gap:14px;flex-wrap:wrap;}
+.btn{background:var(--navy);color:#fff;padding:11px 20px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy);}
+.shot{margin:26px 0;border:1px solid #D6DBD0;border-radius:8px;overflow:hidden;box-shadow:0 6px 26px rgba(28,40,51,.10);}
+.shot img{width:100%;display:block;}
+h2{font-family:Georgia,serif;font-size:22px;color:var(--navy);margin:30px 0 10px;}
+.flow{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#FBFCFA;border:1px solid #E1E5DB;border-radius:8px;padding:16px 18px;white-space:pre;overflow-x:auto;}
+p{font-size:15px;}
+.foot{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid #D6DBD0;padding-top:14px;}
+a{color:var(--navy);}
+</style></head><body><div class="wrap">
+  <div class="rule"></div>
+  <h1>VarianceOS</h1>
+  <p class="tag">A messy monthly P&amp;L in &rarr; a board-ready variance deck out. Numbers computed by
+     tested code, commentary written by AI, every figure verified against the ledger.</p>
+  <div class="thesis"><b>AI narrates, code calculates, an eval gate proves it.</b> The model writes the
+     story but is <b>structurally incapable</b> of publishing a number the tested engine didn't produce
+     &mdash; the reason a finance team can trust it.</div>
+  <div class="links">
+    <a class="btn" href="variance_pack.pdf">Download the sample deck (PDF)</a>
+    <a class="btn ghost" href="https://github.com/vinshah292/varianceos">Source on GitHub</a>
+  </div>
+  <div class="shot"><img src="variance_pack.png" alt="VarianceOS board deck"></div>
+  <h2>How it works</h2>
+  <div class="flow">messy monthly P&amp;L
+  &rarr; normalize      fails loudly on anything it can't map (never guesses)
+  &rarr; CALC ENGINE    every variance + the operating-income bridge (tested Python)
+  &rarr; EVAL GATE      every number in the AI draft must match the engine, or regenerate
+  &rarr; AI NARRATION   free Gemini writes the commentary from the computed numbers only
+  &rarr; BOARD DECK     a Commonwealth-styled PDF</div>
+  <h2>What it demonstrates</h2>
+  <p>A deterministic calc engine with unit tests, an LLM integrated behind a real numeric-consistency
+     <em>eval / trust layer</em> (not just prompting), messy real-world data ingestion that fails closed,
+     and brand-grade PDF generation &mdash; all at $0. 34 offline tests, CI, MIT.</p>
+  <p class="foot">Built by Vinay Shah. This page is a static sample; the interactive uploader runs as a
+     small FastAPI app (see the repo).</p>
+</div></body></html>
